@@ -9,7 +9,9 @@ import net.bananemdnsa.historystages.api.diagnostics.RegisterReportSectionsEvent
 import net.bananemdnsa.historystages.api.diagnostics.RegisterStageChecksEvent;
 import net.bananemdnsa.historystages.api.lock.RegisterLockCategoriesEvent;
 import net.bananemdnsa.historystages.api.settings.RegisterStageSettingsGroupsEvent;
+import net.bananemdnsa.historystages.platform.bus.EventBus;
 import net.bananemdnsa.hstg_permissions.category.CommandsCategory;
+import net.bananemdnsa.hstg_permissions.client.CommandsEditor;
 import net.bananemdnsa.hstg_permissions.command.PermsCommand;
 import net.bananemdnsa.hstg_permissions.config.PermissionsConfig;
 import net.bananemdnsa.hstg_permissions.config.PermissionsSettings;
@@ -33,6 +35,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.loading.FMLEnvironment;
 
 @Mod(HSTGPermissions.MODID)
 public class HSTGPermissions {
@@ -43,12 +46,16 @@ public class HSTGPermissions {
         modContainer.registerConfig(ModConfig.Type.SERVER, PermissionsConfig.SPEC);
         modEventBus.addListener(ModConfigEvent.Loading.class, PermissionsConfig::onConfigChanged);
         modEventBus.addListener(ModConfigEvent.Reloading.class, PermissionsConfig::onConfigChanged);
-        modEventBus.addListener(RegisterConfigSectionsEvent.class, PermissionsSettings::register);
-        modEventBus.addListener(RegisterLockCategoriesEvent.class, CommandsCategory::register);
-        modEventBus.addListener(RegisterStageChecksEvent.class, PermissionDiagnostics::registerChecks);
-        modEventBus.addListener(RegisterReportSectionsEvent.class, PermissionDiagnostics::registerReport);
         modEventBus.addListener(RegisterPayloadHandlersEvent.class, PermissionsNetwork::register);
-        modEventBus.addListener(RegisterStageSettingsGroupsEvent.class, RankSettings::register);
+        // History Stages fires its events on its own bus, never on NeoForge's.
+        EventBus.addListener(RegisterConfigSectionsEvent.class, PermissionsSettings::register);
+        EventBus.addListener(RegisterLockCategoriesEvent.class, CommandsCategory::register);
+        EventBus.addListener(RegisterStageChecksEvent.class, PermissionDiagnostics::registerChecks);
+        EventBus.addListener(RegisterReportSectionsEvent.class, PermissionDiagnostics::registerReport);
+        EventBus.addListener(RegisterStageSettingsGroupsEvent.class, RankSettings::register);
+        if (FMLEnvironment.dist.isClient()) {
+            EventBus.register(CommandsEditor.class);
+        }
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, PermsCommand::register);
         // Last, so every other mod's commands are already in the tree.
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, RegisterCommandsEvent.class, CommandGuard::onRegisterCommands);

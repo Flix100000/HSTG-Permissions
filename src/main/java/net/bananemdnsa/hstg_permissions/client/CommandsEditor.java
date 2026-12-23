@@ -5,14 +5,14 @@ import net.bananemdnsa.historystages.api.editor.CategoryTab;
 import net.bananemdnsa.historystages.api.editor.RegisterCategoryEditorsEvent;
 import net.bananemdnsa.historystages.api.editor.RegisterCustomFieldScreensEvent;
 import net.bananemdnsa.historystages.api.stage.StageScope;
-import net.bananemdnsa.hstg_permissions.HSTGPermissions;
+import net.bananemdnsa.historystages.platform.bus.SubscribeEvent;
 import net.bananemdnsa.hstg_permissions.category.CommandsCategory;
 import net.bananemdnsa.hstg_permissions.config.PermissionsSettings;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 
-@EventBusSubscriber(modid = HSTGPermissions.MODID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+/**
+ * Not annotated with History Stages' EventBusSubscriber: it knows no sides, so a dedicated server
+ * would load this class and the screens behind it. The mod constructor registers it on the client.
+ */
 public final class CommandsEditor {
 
     private CommandsEditor() {}

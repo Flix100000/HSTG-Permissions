@@ -10,6 +10,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import net.bananemdnsa.historystages.api.stage.StageDefinitionsChangedEvent;
 import net.bananemdnsa.historystages.api.stage.StageEvent;
+import net.bananemdnsa.historystages.platform.bus.EventBus;
 import net.bananemdnsa.hstg_permissions.rank.RankUpdates;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.TickTask;
@@ -32,12 +33,12 @@ public final class StageChangeListener {
     private StageChangeListener() {}
 
     public static void register(IEventBus gameBus) {
-        gameBus.addListener(StageEvent.Unlocked.class, event -> refreshAll());
-        gameBus.addListener(StageEvent.Locked.class, event -> refreshAll());
+        EventBus.addListener(StageEvent.Unlocked.class, event -> refreshAll());
+        EventBus.addListener(StageEvent.Locked.class, event -> refreshAll());
         // Fired once per teammate for a shared stage, so a team needs nothing extra.
-        gameBus.addListener(StageEvent.IndividualUnlocked.class, event -> refresh(event.getPlayerUUID()));
-        gameBus.addListener(StageEvent.IndividualLocked.class, event -> refresh(event.getPlayerUUID()));
-        gameBus.addListener(StageDefinitionsChangedEvent.class, event -> refreshAll());
+        EventBus.addListener(StageEvent.IndividualUnlocked.class, event -> refresh(event.getPlayerUUID()));
+        EventBus.addListener(StageEvent.IndividualLocked.class, event -> refresh(event.getPlayerUUID()));
+        EventBus.addListener(StageDefinitionsChangedEvent.class, event -> refreshAll());
         gameBus.addListener(PlayerEvent.PlayerLoggedOutEvent.class,
                 event -> PermissionService.forget(event.getEntity().getUUID()));
     }

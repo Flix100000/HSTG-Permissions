@@ -16,15 +16,15 @@ cd HSTG-Permissions
 ./gradlew build
 ```
 
-History Stages is pulled in as a released jar, the same way any addon would get it. Until History Stages 6.1.0
-is out, the build needs a locally built jar of it instead (`hstg_local_jar` in `gradle.properties`).
+History Stages is pulled in as a released jar, the same way any addon would get it.
 `./gradlew runClient` starts a dev client, `./gradlew runGameTestServer` runs the game tests.
 
 There's only one branch, `main`. Branch off it and open your pull request against it.
 
 ## A few rules
 
-- The addon only uses the public History Stages API (`net.bananemdnsa.historystages.api.*`). If something is
+- The addon only uses the public History Stages API (`net.bananemdnsa.historystages.api.*`) and its event bus
+  (`net.bananemdnsa.historystages.platform.bus.*`). If something is
   missing there, it gets added to History Stages, not worked around here.
 - Player facing text goes into the lang files, never straight into the code.
 - The permission rule is covered by game tests. If you change how commands are checked, add or adjust a test

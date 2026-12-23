@@ -110,6 +110,11 @@ public final class CommandsTab implements CategoryTab {
     }
 
     @Override
+    public void discardPicker() {
+        picker = null;
+    }
+
+    @Override
     public void rebuildPicker() {
         picker = new CommandPicker(list, command -> {
             useSpellingsOf(ClientCatalog.get());
